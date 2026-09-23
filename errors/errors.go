@@ -9,6 +9,8 @@ var (
 	GenericBadRequestError = NewServiceError(errors.New("bad request"), "BAD_REQUEST", http.StatusBadRequest, "bad request")
 
 	NoParagraphsFoundError = NewServiceError(errors.New("no paragraphs found"), "NO_PARAGRAPHS_FOUND", http.StatusNotFound, "no paragraphs found")
+
+	RoomNotFoundError = NewServiceError(errors.New("room not found"), "ROOM_NOT_FOUND", http.StatusNotFound, "room not found")
 )
 
 func As4xxError(err error) ServiceError {
@@ -19,13 +21,9 @@ func As4xxError(err error) ServiceError {
 	}
 
 	return NewServiceError(
-
 		err,
-
 		"BAD_REQUEST",
-
 		http.StatusBadRequest,
-
 		err.Error(),
 	)
 }
@@ -47,4 +45,8 @@ func AsServiceError(err error) ServiceError {
 
 		err.Error(),
 	)
+}
+
+func BadRequestError(message string) ServiceError {
+	return NewServiceError(errors.New(message), "BAD_REQUEST", http.StatusBadRequest, message)
 }

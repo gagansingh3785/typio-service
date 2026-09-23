@@ -4,39 +4,41 @@ OUT_FOLDER := $(PROJECT_PATH)/out
 TOOLS_DIR := $(abspath ./.tools)
 TOOLS_MOD_DIR := $(abspath ./tools)
 
+.PHONY: fumpt imports lint mockery-init generate-mocks drop-db create-db reset-db clean build test start-server
+
 ############################################### TOOLS ###############################################
 
 $(TOOLS_DIR)/gofumpt: $(TOOLS_MOD_DIR)/go.mod $(TOOLS_MOD_DIR)/go.sum
-	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/gofumpt.exe mvdan.cc/gofumpt
+	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/gofumpt mvdan.cc/gofumpt
 
 $(TOOLS_DIR)/gci: $(TOOLS_MOD_DIR)/go.mod $(TOOLS_MOD_DIR)/go.sum
-	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/gci.exe github.com/daixiang0/gci
+	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/gci github.com/daixiang0/gci
 
 $(TOOLS_DIR)/golang-lint: $(TOOLS_MOD_DIR)/go.mod $(TOOLS_MOD_DIR)/go.sum
-	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/golang-lint.exe github.com/golangci/golangci-lint/v2/cmd/golangci-lint
+	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/golang-lint github.com/golangci/golangci-lint/v2/cmd/golangci-lint
 
 $(TOOLS_DIR)/mockery: $(TOOLS_MOD_DIR)/go.mod $(TOOLS_MOD_DIR)/go.sum
-	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/mockery.exe github.com/vektra/mockery/v3
+	cd $(TOOLS_MOD_DIR) && go build -o $(TOOLS_DIR)/mockery github.com/vektra/mockery/v3
 
 ############################################### FORMAT ###############################################
 
 fumpt: $(TOOLS_DIR)/gofumpt
-	$(TOOLS_DIR)/gofumpt.exe -w .
+	$(TOOLS_DIR)/gofumpt -w .
 
 imports: $(TOOLS_DIR)/gci
-	$(TOOLS_DIR)/gci.exe write -s standard -s default -s "prefix(github.com)" .
+	$(TOOLS_DIR)/gci write -s standard -s default -s "prefix(github.com)" .
 
 lint: $(TOOLS_DIR)/golang-lint
-	$(TOOLS_DIR)/golang-lint.exe run --config $(PROJECT_PATH)/.golangci.yaml
+	$(TOOLS_DIR)/golang-lint run --config $(PROJECT_PATH)/.golangci.yaml
 
 ############################################### GENERATE ###############################################
 
 mockery-init: $(TOOLS_DIR)/mockery
-	$(TOOLS_DIR)/mockery.exe init github.com/gagansingh3785/typio-service/...
+	$(TOOLS_DIR)/mockery init github.com/gagansingh3785/typio-service/...
 
 
 generate-mocks: $(TOOLS_DIR)/mockery
-	$(TOOLS_DIR)/mockery.exe --config $(PROJECT_PATH)/.mockery.yml
+	$(TOOLS_DIR)/mockery --config $(PROJECT_PATH)/.mockery.yml
 
 ############################################### DATABASE ###############################################
 
@@ -55,18 +57,16 @@ create-db:
 reset-db: drop-db create-db
 
 ############################################### BUILD ###############################################
-# The command below are specific to windows command prompt
-# TODO: write a different Makefile for linux
 clean:
-	if exist "$(OUT_FOLDER)" rmdir /S /Q "$(OUT_FOLDER)"
+	rm -rf "$(OUT_FOLDER)"
 
 build: clean
-	mkdir "$(OUT_FOLDER)"
-	go build -o $(OUT_FOLDER)/typio-service.exe
+	mkdir -p "$(OUT_FOLDER)"
+	go build -o $(OUT_FOLDER)/typio-service
 
 test:
 	go test ./...
 
 start-server: build
-	$(OUT_FOLDER)/typio-service.exe start-server
+	$(OUT_FOLDER)/typio-service start-server
 

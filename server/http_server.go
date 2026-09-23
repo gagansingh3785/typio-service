@@ -6,6 +6,7 @@ import (
 	"net/http"
 
 	"github.com/gagansingh3785/typio-service/appcontext"
+	"github.com/gagansingh3785/typio-service/middleware"
 	"github.com/gagansingh3785/typio-service/registry"
 	"github.com/gagansingh3785/typio-service/router"
 	zlog "github.com/rs/zerolog/log"
@@ -25,11 +26,12 @@ func StartHTTPServer() error {
 
 	routerOptions := []router.RouterOption{
 		router.WithPingRoute(),
+		router.WithOptionsHandler(),
 		router.WithExternalRoutes(serviceRegistry),
+		router.WithMiddlewares(middleware.CORSMiddleware, middleware.LoggerMiddleware),
 	}
 
 	r := router.NewRouterWithOptions(routerOptions...)
-
 	// TODO: Check Slowloris attack
 	// nolint:gosec
 	s := &http.Server{

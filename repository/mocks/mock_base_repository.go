@@ -38,6 +38,84 @@ func (_m *BaseRepository) EXPECT() *BaseRepository_Expecter {
 	return &BaseRepository_Expecter{mock: &_m.Mock}
 }
 
+// NamedExec provides a mock function for the type BaseRepository
+func (_mock *BaseRepository) NamedExec(ctx context.Context, tx *sqlx.Tx, query string, arg interface{}) (int64, error) {
+	ret := _mock.Called(ctx, tx, query, arg)
+
+	if len(ret) == 0 {
+		panic("no return value specified for NamedExec")
+	}
+
+	var r0 int64
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *sqlx.Tx, string, interface{}) (int64, error)); ok {
+		return returnFunc(ctx, tx, query, arg)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, *sqlx.Tx, string, interface{}) int64); ok {
+		r0 = returnFunc(ctx, tx, query, arg)
+	} else {
+		r0 = ret.Get(0).(int64)
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, *sqlx.Tx, string, interface{}) error); ok {
+		r1 = returnFunc(ctx, tx, query, arg)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// BaseRepository_NamedExec_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'NamedExec'
+type BaseRepository_NamedExec_Call struct {
+	*mock.Call
+}
+
+// NamedExec is a helper method to define mock.On call
+//   - ctx context.Context
+//   - tx *sqlx.Tx
+//   - query string
+//   - arg interface{}
+func (_e *BaseRepository_Expecter) NamedExec(ctx interface{}, tx interface{}, query interface{}, arg interface{}) *BaseRepository_NamedExec_Call {
+	return &BaseRepository_NamedExec_Call{Call: _e.mock.On("NamedExec", ctx, tx, query, arg)}
+}
+
+func (_c *BaseRepository_NamedExec_Call) Run(run func(ctx context.Context, tx *sqlx.Tx, query string, arg interface{})) *BaseRepository_NamedExec_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 *sqlx.Tx
+		if args[1] != nil {
+			arg1 = args[1].(*sqlx.Tx)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 interface{}
+		if args[3] != nil {
+			arg3 = args[3].(interface{})
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *BaseRepository_NamedExec_Call) Return(n int64, err error) *BaseRepository_NamedExec_Call {
+	_c.Call.Return(n, err)
+	return _c
+}
+
+func (_c *BaseRepository_NamedExec_Call) RunAndReturn(run func(ctx context.Context, tx *sqlx.Tx, query string, arg interface{}) (int64, error)) *BaseRepository_NamedExec_Call {
+	_c.Call.Return(run)
+	return _c
+}
+
 // NamedGetRow provides a mock function for the type BaseRepository
 func (_mock *BaseRepository) NamedGetRow(ctx context.Context, tx *sqlx.Tx, query string, dest interface{}, arg interface{}) error {
 	ret := _mock.Called(ctx, tx, query, dest, arg)

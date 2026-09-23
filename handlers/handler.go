@@ -85,6 +85,7 @@ func writeResponse(w http.ResponseWriter, resp response.ResponseType) {
 		return
 	}
 	w.Header().Set(constants.ContentTypeHeader, constants.ContentTypeJSON)
+	
 	w.WriteHeader(resp.GetStatus())
 	if _, err := w.Write(respBytes); err != nil {
 		zlog.Err(err).Msg("Failed to write response")

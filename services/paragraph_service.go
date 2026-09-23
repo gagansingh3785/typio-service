@@ -22,7 +22,5 @@ func NewParagraphService(paragraphsBuilder builders.ParagraphsBuilder) Paragraph
 }
 
 func (s *paragraphService) GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error) {
-	respChan := s.paragraphsBuilder.GetAsycChannel(ctx)
-
-	return s.paragraphsBuilder.Build(ctx, <-respChan)
+	return s.paragraphsBuilder.GetRandomParagraph(ctx)
 }

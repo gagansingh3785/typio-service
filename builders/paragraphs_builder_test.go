@@ -32,65 +32,44 @@ func (s *ParagraphsBuilderSuite) SetupTest() {
 	}
 }
 
-func (s *ParagraphsBuilderSuite) TestGetAsyncChannelSuccess() {
+func (s *ParagraphsBuilderSuite) TestGetRandomParagraphSuccess() {
 	s.mockRepo.
 		On("GetRandomParagraph", s.ctx).
 		Return(s.testParagraph, nil).
 		Once()
 
-	respChan := s.builder.GetAsycChannel(s.ctx)
-	resp := <-respChan
+	paragraph, err := s.builder.GetRandomParagraph(s.ctx)
 
-	assert.NoError(s.T(), resp.Error)
-	assert.Equal(s.T(), s.testParagraph, resp.Paragraph)
+	assert.NoError(s.T(), err)
+	assert.Equal(s.T(), s.testParagraph, paragraph)
 	s.mockRepo.AssertExpectations(s.T())
 }
 
-func (s *ParagraphsBuilderSuite) TestGetAsyncChannelError() {
+func (s *ParagraphsBuilderSuite) TestGetRandomParagraphError() {
 	mockErr := errors.New("repo error")
 	s.mockRepo.
 		On("GetRandomParagraph", s.ctx).
 		Return((*domain.Paragraph)(nil), mockErr).
 		Once()
 
-	respChan := s.builder.GetAsycChannel(s.ctx)
-	resp := <-respChan
+	paragraph, err := s.builder.GetRandomParagraph(s.ctx)
 
-	assert.Error(s.T(), resp.Error)
-	assert.Nil(s.T(), resp.Paragraph)
+	assert.Equal(s.T(), mockErr, err)
+	assert.Nil(s.T(), paragraph)
 	s.mockRepo.AssertExpectations(s.T())
 }
 
-func (s *ParagraphsBuilderSuite) TestGetAsyncChannelNoParagraphs() {
+func (s *ParagraphsBuilderSuite) TestGetRandomParagraphNoParagraphs() {
 	s.mockRepo.
 		On("GetRandomParagraph", s.ctx).
 		Return((*domain.Paragraph)(nil), sql.ErrNoRows).
 		Once()
-	respChan := s.builder.GetAsycChannel(s.ctx)
-	resp := <-respChan
-	assert.Equal(s.T(), svcerrors.NoParagraphsFoundError, resp.Error)
-	assert.Nil(s.T(), resp.Paragraph)
-}
 
-func (s *ParagraphsBuilderSuite) TestBuildSuccess() {
-	resp := ParagraphResponseAsync{
-		Paragraph: s.testParagraph,
-		Error:     nil,
-	}
-	paragraph, err := s.builder.Build(context.Background(), resp)
-	assert.NoError(s.T(), err)
-	assert.Equal(s.T(), s.testParagraph, paragraph)
-}
+	paragraph, err := s.builder.GetRandomParagraph(s.ctx)
 
-func (s *ParagraphsBuilderSuite) TestBuildError() {
-	testErr := errors.New("some error")
-	resp := ParagraphResponseAsync{
-		Paragraph: nil,
-		Error:     testErr,
-	}
-	paragraph, err := s.builder.Build(context.Background(), resp)
-	assert.Error(s.T(), err)
+	assert.Equal(s.T(), svcerrors.NoParagraphsFoundError, err)
 	assert.Nil(s.T(), paragraph)
+	s.mockRepo.AssertExpectations(s.T())
 }
 
 func TestParagraphsBuilderSuite(t *testing.T) {

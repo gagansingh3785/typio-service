@@ -1,6 +1,8 @@
 package router
 
 import (
+	"net/http"
+
 	"github.com/gagansingh3785/typio-service/handlers"
 	"github.com/gagansingh3785/typio-service/registry"
 	"github.com/gorilla/mux"
@@ -22,9 +24,27 @@ func WithPingRoute() RouterOptionFunc {
 	}
 }
 
+func WithOptionsHandler() RouterOptionFunc {
+	return func(r *mux.Router) {
+		r.PathPrefix("/").HandlerFunc(handlers.OptionsHandler()).Methods(http.MethodOptions)
+	}
+}
+
+func WithMiddlewares(mfs ...mux.MiddlewareFunc) RouterOptionFunc {
+	return func(r *mux.Router) {
+		for _, f := range mfs {
+			r.Use(f)
+		}
+	}
+}
+
 func WithExternalRoutes(svcRegistry *registry.ServiceRegistry) RouterOptionFunc {
 	return func(r *mux.Router) {
-		r.HandleFunc("/v1/paragraphs", handlers.ParagraphsV1Handler(svcRegistry))
+		// paragraph routes
+		r.HandleFunc("/v1/paragraphs", handlers.ParagraphsV1Handler(svcRegistry)).Methods(http.MethodGet)
+	
+		// room routes
+		r.HandleFunc("/v1/rooms", handlers.CreateRoomV1Handler(svcRegistry)).Methods(http.MethodPost)
 	}
 }
 

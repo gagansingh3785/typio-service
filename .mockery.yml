@@ -9,11 +9,14 @@ packages:
   github.com/gagansingh3785/typio-service/services:
     interfaces:
       ParagraphService:
+      RoomService:
   github.com/gagansingh3785/typio-service/repository:
     interfaces:
       Repository:
+      RoomRepository:
       BaseRepository:
       TxRunner:
   github.com/gagansingh3785/typio-service/builders:
     interfaces:
       ParagraphsBuilder:
+      RoomBuilder:

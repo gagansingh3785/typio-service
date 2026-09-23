@@ -16,8 +16,7 @@ type ParagraphResponseAsync struct {
 }
 
 type ParagraphsBuilder interface {
-	GetAsycChannel(ctx context.Context) chan ParagraphResponseAsync
-	Build(ctx context.Context, resp ParagraphResponseAsync) (*domain.Paragraph, error)
+	GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error)
 }
 
 type paragraphsBuilder struct {
@@ -30,34 +29,15 @@ func NewParagraphsBuilder(paragraphsRepo repository.Repository) ParagraphsBuilde
 	}
 }
 
-func (b *paragraphsBuilder) GetAsycChannel(ctx context.Context) chan ParagraphResponseAsync {
-	respChan := make(chan ParagraphResponseAsync, 1)
-	go func() {
-		defer close(respChan)
-		paragraph, err := b.paragraphsRepo.GetRandomParagraph(ctx)
-		if err != nil {
-			if errors.Is(err, sql.ErrNoRows) {
-				err = svcerrors.NoParagraphsFoundError
-			}
-			respChan <- ParagraphResponseAsync{
-				Paragraph: nil,
-				Error:     err,
-			}
-			return
+func (b *paragraphsBuilder) GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error) {
+	paragraph, err := b.paragraphsRepo.GetRandomParagraph(ctx)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			err = svcerrors.NoParagraphsFoundError
 		}
-
-		respChan <- ParagraphResponseAsync{
-			Paragraph: paragraph,
-			Error:     nil,
-		}
-	}()
-
-	return respChan
-}
-
-func (b *paragraphsBuilder) Build(ctx context.Context, resp ParagraphResponseAsync) (*domain.Paragraph, error) {
-	if resp.Error != nil {
-		return nil, resp.Error
+		
+		return nil,err
 	}
-	return resp.Paragraph, nil
+
+	return paragraph, nil
 }

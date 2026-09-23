@@ -32,7 +32,7 @@ func (r *repo) GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error
 	paragraph := &domain.Paragraph{}
 	paragraphCount := 0
 	if err := r.txRunner.RunInTxContext(ctx, func(tx *sqlx.Tx) error {
-		if err := r.baseRepository.NamedGetRow(ctx, tx, GetParagraphsCountQuery, &paragraphCount, map[string]interface{}{}); err != nil {
+		if err := r.baseRepository.NamedGetRow(ctx, tx, GetParagraphsCountQuery, &paragraphCount, map[string]any{}); err != nil {
 			return err
 		}
 
@@ -46,7 +46,7 @@ func (r *repo) GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error
 		}
 
 		randomRowNum := randomIndex.Int64() + 1
-		if err := r.baseRepository.NamedGetRow(ctx, tx, GetParagraphByIDQuery, paragraph, map[string]interface{}{
+		if err := r.baseRepository.NamedGetRow(ctx, tx, GetParagraphByIDQuery, paragraph, map[string]any{
 			"row_num": randomRowNum,
 		}); err != nil {
 			return err
@@ -62,7 +62,7 @@ func (r *repo) GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error
 
 func (r *repo) InsertParagraph(ctx context.Context, paragraph domain.Paragraph) (*domain.Paragraph, error) {
 	insertedParagraph := &domain.Paragraph{}
-	if err := r.baseRepository.NamedQueryRow(ctx, nil, InsertParagraphsQuery, insertedParagraph, map[string]interface{}{
+	if err := r.baseRepository.NamedQueryRow(ctx, nil, InsertParagraphsQuery, insertedParagraph, map[string]any{
 		"content":    paragraph.Content,
 		"created_at": paragraph.CreatedAt,
 		"updated_at": paragraph.UpdatedAt,
