@@ -1,0 +1,6 @@
+- Websocket upgrade request contract
+	- This is a get request so we can send required information through query params or header
+	- send two query params
+		- roomid
+		- username
+	- one cookie is rquired for user

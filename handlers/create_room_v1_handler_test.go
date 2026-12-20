@@ -1,7 +1,9 @@
 package handlers
 
 import (
+	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -42,7 +44,14 @@ func (s *CreateRoomV1HandlerSuite) doRequest(body string) *http.Response {
 }
 
 func (s *CreateRoomV1HandlerSuite) TestSuccess() {
-	createdRoom := &domain.Room{UUID: "11111111-1111-1111-1111-111111111111"}
+	players, err := json.Marshal([]domain.Player{{Username: "alice", Leader: true, Token: "host-token"}})
+	assert.NoError(s.T(), err)
+	createdRoom := &domain.Room{
+		UUID:    "11111111-1111-1111-1111-111111111111",
+		Active:  true,
+		Host:    "alice",
+		Players: players,
+	}
 	s.mockService.
 		On("CreateRoom", mock.Anything, mock.Anything).
 		Return(createdRoom, nil).
@@ -51,6 +60,13 @@ func (s *CreateRoomV1HandlerSuite) TestSuccess() {
 	resp := s.doRequest(`{"host":"alice"}`)
 
 	assert.Equal(s.T(), http.StatusOK, resp.StatusCode)
+	body, err := io.ReadAll(resp.Body)
+	assert.NoError(s.T(), err)
+	assert.JSONEq(
+		s.T(),
+		`{"uuid":"11111111-1111-1111-1111-111111111111","host":"alice","token":"host-token","active":true,"players":[{"username":"alice","host":true}]}`,
+		string(body),
+	)
 	s.mockService.AssertExpectations(s.T())
 }
 

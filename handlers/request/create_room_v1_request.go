@@ -39,5 +39,6 @@ func (r *CreateRoomV1Request) ToDomain() domain.Room {
 		Capacity: constants.RoomCapacity,
 		Active: true,
 		Players: playersJSON,
+		Host: r.Host,
 	}
 }

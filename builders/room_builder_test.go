@@ -8,7 +8,6 @@ import (
 	"testing"
 
 	"github.com/gagansingh3785/typio-service/domain"
-	svcerrors "github.com/gagansingh3785/typio-service/errors"
 	"github.com/gagansingh3785/typio-service/repository/mocks"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
@@ -50,7 +49,7 @@ func (s *RoomBuilderSuite) TestCreateRoomSuccess() {
 	s.mockRepo.AssertExpectations(s.T())
 }
 
-func (s *RoomBuilderSuite) TestCreateRoomNotFound() {
+func (s *RoomBuilderSuite) TestCreateRoomNoRows() {
 	s.mockRepo.
 		On("CreateRoom", s.ctx, s.testRoom).
 		Return((*domain.Room)(nil), sql.ErrNoRows).
@@ -58,7 +57,7 @@ func (s *RoomBuilderSuite) TestCreateRoomNotFound() {
 
 	room, err := s.builder.CreateRoom(s.ctx, s.testRoom)
 
-	assert.Equal(s.T(), svcerrors.RoomNotFoundError, err)
+	assert.Equal(s.T(), sql.ErrNoRows, err)
 	assert.Nil(s.T(), room)
 	s.mockRepo.AssertExpectations(s.T())
 }

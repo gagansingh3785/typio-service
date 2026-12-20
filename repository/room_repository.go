@@ -36,6 +36,7 @@ func (r *roomRepo) CreateRoom(ctx context.Context, room domain.Room) (*domain.Ro
 		"players": room.Players,
 		"created_at": time.Now(),
 		"updated_at": time.Now(),
+		"host": room.Host,
 	}); err != nil {
 		return nil, err
 	}
@@ -59,6 +60,7 @@ func (r *roomRepo) UpdateRoom(ctx context.Context, room domain.Room) (*domain.Ro
 		"capacity": room.Capacity,
 		"active": room.Active,
 		"players": room.Players,
+		"host": room.Host,
 		"updated_at": time.Now(),
 	}); err != nil {
 		return nil, err

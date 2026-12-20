@@ -2,12 +2,14 @@ package request
 
 import (
 	"context"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
 
 	"github.com/gagansingh3785/typio-service/constants"
+	"github.com/gagansingh3785/typio-service/domain"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/suite"
 )
@@ -68,9 +70,14 @@ func (s *CreateRoomV1RequestSuite) TestToDomain() {
 
 	assert.Equal(s.T(), constants.RoomCapacity, room.Capacity)
 	assert.True(s.T(), room.Active)
-	assert.JSONEq(
-		s.T(),
-		`[{"username":"alice","leader":true,"state":"NOT_READY","connected":true}]`,
-		string(room.Players),
-	)
+	assert.Equal(s.T(), "alice", room.Host)
+
+	var players []domain.Player
+	assert.NoError(s.T(), json.Unmarshal(room.Players, &players))
+	assert.Len(s.T(), players, 1)
+	assert.Equal(s.T(), "alice", players[0].Username)
+	assert.True(s.T(), players[0].Leader)
+	assert.Equal(s.T(), domain.PlayerStateNotReady, players[0].State)
+	assert.True(s.T(), players[0].Connected)
+	assert.NotEmpty(s.T(), players[0].Token)
 }
