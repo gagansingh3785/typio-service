@@ -4,10 +4,10 @@ import (
 	"context"
 	"net/http"
 
-	"github.com/gagansingh3785/typio-service/registry"
+	"github.com/gagansingh3785/typio-service/domain"
 	"github.com/gagansingh3785/typio-service/handlers/request"
 	"github.com/gagansingh3785/typio-service/handlers/response"
-	"github.com/gagansingh3785/typio-service/domain"
+	"github.com/gagansingh3785/typio-service/registry"
 )
 
 func CreateRoomV1Handler(svcRegistry *registry.ServiceRegistry) http.HandlerFunc {

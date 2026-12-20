@@ -31,12 +31,12 @@ func NewRoomRepository(db *database.Database) RoomRepository {
 func (r *roomRepo) CreateRoom(ctx context.Context, room domain.Room) (*domain.Room, error) {
 	createdRoom := &domain.Room{}
 	if err := r.baseRepository.NamedQueryRow(ctx, nil, CreateRoomQuery, createdRoom, map[string]any{
-		"capacity": room.Capacity,
-		"active": room.Active,
-		"players": room.Players,
+		"capacity":   room.Capacity,
+		"active":     room.Active,
+		"players":    room.Players,
 		"created_at": time.Now(),
 		"updated_at": time.Now(),
-		"host": room.Host,
+		"host":       room.Host,
 	}); err != nil {
 		return nil, err
 	}
@@ -56,11 +56,11 @@ func (r *roomRepo) GetRoom(ctx context.Context, uuid string) (*domain.Room, erro
 func (r *roomRepo) UpdateRoom(ctx context.Context, room domain.Room) (*domain.Room, error) {
 	updatedRoom := &domain.Room{}
 	if err := r.baseRepository.NamedQueryRow(ctx, nil, UpdateRoomQuery, updatedRoom, map[string]any{
-		"uuid": room.UUID,
-		"capacity": room.Capacity,
-		"active": room.Active,
-		"players": room.Players,
-		"host": room.Host,
+		"uuid":       room.UUID,
+		"capacity":   room.Capacity,
+		"active":     room.Active,
+		"players":    room.Players,
+		"host":       room.Host,
 		"updated_at": time.Now(),
 	}); err != nil {
 		return nil, err

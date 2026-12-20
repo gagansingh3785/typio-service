@@ -42,7 +42,7 @@ func WithExternalRoutes(svcRegistry *registry.ServiceRegistry) RouterOptionFunc 
 	return func(r *mux.Router) {
 		// paragraph routes
 		r.HandleFunc("/v1/paragraphs", handlers.ParagraphsV1Handler(svcRegistry)).Methods(http.MethodGet)
-	
+
 		// room routes
 		r.HandleFunc("/v1/rooms", handlers.CreateRoomV1Handler(svcRegistry)).Methods(http.MethodPost)
 	}

@@ -6,10 +6,10 @@ import (
 	"net/http"
 	"strings"
 
-	svcerrors "github.com/gagansingh3785/typio-service/errors"
-	"github.com/gagansingh3785/typio-service/domain"
-	"github.com/gagansingh3785/typio-service/utils"
 	"github.com/gagansingh3785/typio-service/constants"
+	"github.com/gagansingh3785/typio-service/domain"
+	svcerrors "github.com/gagansingh3785/typio-service/errors"
+	"github.com/gagansingh3785/typio-service/utils"
 )
 
 type CreateRoomV1Request struct {
@@ -37,8 +37,8 @@ func (r *CreateRoomV1Request) ToDomain() domain.Room {
 	playersJSON, _ := json.Marshal(players)
 	return domain.Room{
 		Capacity: constants.RoomCapacity,
-		Active: true,
-		Players: playersJSON,
-		Host: r.Host,
+		Active:   true,
+		Players:  playersJSON,
+		Host:     r.Host,
 	}
 }

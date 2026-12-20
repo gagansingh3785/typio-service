@@ -35,8 +35,8 @@ func (b *paragraphsBuilder) GetRandomParagraph(ctx context.Context) (*domain.Par
 		if errors.Is(err, sql.ErrNoRows) {
 			err = svcerrors.NoParagraphsFoundError
 		}
-		
-		return nil,err
+
+		return nil, err
 	}
 
 	return paragraph, nil

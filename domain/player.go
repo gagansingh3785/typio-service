@@ -15,10 +15,10 @@ type Player struct {
 func NewPlayer(username string, leader bool) *Player {
 	token := uuid.New().String()
 	return &Player{
-		Username: username,
-		Leader: leader,
-		State:  PlayerStateNotReady,
+		Username:  username,
+		Leader:    leader,
+		State:     PlayerStateNotReady,
 		Connected: true,
-		Token: token,
+		Token:     token,
 	}
 }

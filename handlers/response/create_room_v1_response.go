@@ -9,10 +9,10 @@ import (
 )
 
 type CreateRoomV1Response struct {
-	UUID string `json:"uuid"`
-	Host string `json:"host"`
-	Token string `json:"token"`
-	Active bool `json:"active"`
+	UUID    string             `json:"uuid"`
+	Host    string             `json:"host"`
+	Token   string             `json:"token"`
+	Active  bool               `json:"active"`
 	Players []composers.Player `json:"players"`
 }
 
@@ -26,15 +26,15 @@ func NewCreateRoomV1Response(room *domain.Room) *CreateRoomV1Response {
 	for _, player := range roomPlayers {
 		players = append(players, composers.Player{
 			Username: player.Username,
-			Host: player.Username == room.Host,
+			Host:     player.Username == room.Host,
 		})
 	}
 
 	return &CreateRoomV1Response{
-		UUID: room.UUID,
-		Host: host.Username,
-		Token: host.Token,
-		Active: room.Active,
+		UUID:    room.UUID,
+		Host:    host.Username,
+		Token:   host.Token,
+		Active:  room.Active,
 		Players: players,
 	}
 }

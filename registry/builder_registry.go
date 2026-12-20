@@ -6,12 +6,12 @@ import (
 
 type BuilderRegistry struct {
 	ParagraphBuilder builders.ParagraphsBuilder
-	RoomBuilder builders.RoomBuilder
+	RoomBuilder      builders.RoomBuilder
 }
 
 func NewBuilderRegistry(repoRegistry *RepositoryRegistry) *BuilderRegistry {
 	return &BuilderRegistry{
 		ParagraphBuilder: builders.NewParagraphsBuilder(repoRegistry.ParagraphRepository),
-		RoomBuilder: builders.NewRoomBuilder(repoRegistry.RoomRepository),
+		RoomBuilder:      builders.NewRoomBuilder(repoRegistry.RoomRepository),
 	}
 }

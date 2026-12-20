@@ -3,9 +3,8 @@ package services
 import (
 	"context"
 
-	"github.com/gagansingh3785/typio-service/domain"
 	"github.com/gagansingh3785/typio-service/builders"
-	
+	"github.com/gagansingh3785/typio-service/domain"
 )
 
 type RoomService interface {
