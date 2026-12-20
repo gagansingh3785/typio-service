@@ -7,9 +7,9 @@ type ServiceRegistry struct {
 	RoomService      services.RoomService
 }
 
-func NewServiceRegistry(builderRegistry *BuilderRegistry) *ServiceRegistry {
+func NewServiceRegistry(repoRegistry *RepositoryRegistry) *ServiceRegistry {
 	return &ServiceRegistry{
-		ParagraphService: services.NewParagraphService(builderRegistry.ParagraphBuilder),
-		RoomService:      services.NewRoomService(builderRegistry.RoomBuilder),
+		ParagraphService: services.NewParagraphService(repoRegistry.ParagraphRepository),
+		RoomService:      services.NewRoomService(repoRegistry.RoomRepository),
 	}
 }

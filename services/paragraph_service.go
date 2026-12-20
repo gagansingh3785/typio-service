@@ -2,9 +2,12 @@ package services
 
 import (
 	"context"
+	"database/sql"
+	"errors"
 
-	"github.com/gagansingh3785/typio-service/builders"
 	"github.com/gagansingh3785/typio-service/domain"
+	svcerrors "github.com/gagansingh3785/typio-service/errors"
+	"github.com/gagansingh3785/typio-service/repository"
 )
 
 type ParagraphService interface {
@@ -12,15 +15,23 @@ type ParagraphService interface {
 }
 
 type paragraphService struct {
-	paragraphsBuilder builders.ParagraphsBuilder
+	paragraphRepository repository.Repository
 }
 
-func NewParagraphService(paragraphsBuilder builders.ParagraphsBuilder) ParagraphService {
+func NewParagraphService(paragraphRepository repository.Repository) ParagraphService {
 	return &paragraphService{
-		paragraphsBuilder: paragraphsBuilder,
+		paragraphRepository: paragraphRepository,
 	}
 }
 
 func (s *paragraphService) GetRandomParagraph(ctx context.Context) (*domain.Paragraph, error) {
-	return s.paragraphsBuilder.GetRandomParagraph(ctx)
+	paragraph, err := s.paragraphRepository.GetRandomParagraph(ctx)
+	if err != nil {
+		if errors.Is(err, sql.ErrNoRows) {
+			return nil, svcerrors.NoParagraphsFoundError
+		}
+		return nil, err
+	}
+
+	return paragraph, nil
 }

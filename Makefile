@@ -56,6 +56,10 @@ create-db:
 
 reset-db: drop-db create-db
 
+migrate-up: build
+	$(OUT_FOLDER)/typio-service migrations:run
+
+
 ############################################### BUILD ###############################################
 clean:
 	rm -rf "$(OUT_FOLDER)"

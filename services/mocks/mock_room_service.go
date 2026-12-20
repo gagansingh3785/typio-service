@@ -105,3 +105,83 @@ func (_c *RoomService_CreateRoom_Call) RunAndReturn(run func(ctx context.Context
 	_c.Call.Return(run)
 	return _c
 }
+
+// JoinRoom provides a mock function for the type RoomService
+func (_mock *RoomService) JoinRoom(ctx context.Context, roomID string, username string, token string) (*domain.Player, error) {
+	ret := _mock.Called(ctx, roomID, username, token)
+
+	if len(ret) == 0 {
+		panic("no return value specified for JoinRoom")
+	}
+
+	var r0 *domain.Player
+	var r1 error
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string) (*domain.Player, error)); ok {
+		return returnFunc(ctx, roomID, username, token)
+	}
+	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string) *domain.Player); ok {
+		r0 = returnFunc(ctx, roomID, username, token)
+	} else {
+		if ret.Get(0) != nil {
+			r0 = ret.Get(0).(*domain.Player)
+		}
+	}
+	if returnFunc, ok := ret.Get(1).(func(context.Context, string, string, string) error); ok {
+		r1 = returnFunc(ctx, roomID, username, token)
+	} else {
+		r1 = ret.Error(1)
+	}
+	return r0, r1
+}
+
+// RoomService_JoinRoom_Call is a *mock.Call that shadows Run/Return methods with type explicit version for method 'JoinRoom'
+type RoomService_JoinRoom_Call struct {
+	*mock.Call
+}
+
+// JoinRoom is a helper method to define mock.On call
+//   - ctx context.Context
+//   - roomID string
+//   - username string
+//   - token string
+func (_e *RoomService_Expecter) JoinRoom(ctx interface{}, roomID interface{}, username interface{}, token interface{}) *RoomService_JoinRoom_Call {
+	return &RoomService_JoinRoom_Call{Call: _e.mock.On("JoinRoom", ctx, roomID, username, token)}
+}
+
+func (_c *RoomService_JoinRoom_Call) Run(run func(ctx context.Context, roomID string, username string, token string)) *RoomService_JoinRoom_Call {
+	_c.Call.Run(func(args mock.Arguments) {
+		var arg0 context.Context
+		if args[0] != nil {
+			arg0 = args[0].(context.Context)
+		}
+		var arg1 string
+		if args[1] != nil {
+			arg1 = args[1].(string)
+		}
+		var arg2 string
+		if args[2] != nil {
+			arg2 = args[2].(string)
+		}
+		var arg3 string
+		if args[3] != nil {
+			arg3 = args[3].(string)
+		}
+		run(
+			arg0,
+			arg1,
+			arg2,
+			arg3,
+		)
+	})
+	return _c
+}
+
+func (_c *RoomService_JoinRoom_Call) Return(player *domain.Player, err error) *RoomService_JoinRoom_Call {
+	_c.Call.Return(player, err)
+	return _c
+}
+
+func (_c *RoomService_JoinRoom_Call) RunAndReturn(run func(ctx context.Context, roomID string, username string, token string) (*domain.Player, error)) *RoomService_JoinRoom_Call {
+	_c.Call.Return(run)
+	return _c
+}

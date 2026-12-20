@@ -16,7 +16,3 @@ packages:
       RoomRepository:
       BaseRepository:
       TxRunner:
-  github.com/gagansingh3785/typio-service/builders:
-    interfaces:
-      ParagraphsBuilder:
-      RoomBuilder:

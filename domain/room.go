@@ -29,3 +29,22 @@ func (r *Room) GetUserByUsername(username string) *Player {
 	}
 	return nil
 }
+
+func (r *Room) AddPlayer(player Player) error {
+	players := make([]Player, 0)
+	if len(r.Players) > 0 {
+		if err := json.Unmarshal(r.Players, &players); err != nil {
+			return err
+		}
+	}
+
+	players = append(players, player)
+
+	updatedPlayers, err := json.Marshal(players)
+	if err != nil {
+		return err
+	}
+
+	r.Players = updatedPlayers
+	return nil
+}

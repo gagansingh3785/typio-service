@@ -19,9 +19,7 @@ func StartHTTPServer() error {
 	defer cancelFunc()
 
 	serviceRegistry := registry.NewServiceRegistry(
-		registry.NewBuilderRegistry(
-			registry.NewRepositoryRegistry(appcontext.GetDatabase()),
-		),
+		registry.NewRepositoryRegistry(appcontext.GetDatabase()),
 	)
 
 	routerOptions := []router.RouterOption{

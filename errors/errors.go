@@ -7,10 +7,9 @@ import (
 
 var (
 	GenericBadRequestError = NewServiceError(errors.New("bad request"), "BAD_REQUEST", http.StatusBadRequest, "bad request")
-
 	NoParagraphsFoundError = NewServiceError(errors.New("no paragraphs found"), "NO_PARAGRAPHS_FOUND", http.StatusNotFound, "no paragraphs found")
-
-	RoomNotFoundError = NewServiceError(errors.New("room not found"), "ROOM_NOT_FOUND", http.StatusNotFound, "room not found")
+	RoomNotFoundError      = NewServiceError(errors.New("room not found"), "ROOM_NOT_FOUND", http.StatusNotFound, "room not found")
+	UnauthorizedError      = NewServiceError(errors.New("unauthorized"), "UNAUTHORIZED", http.StatusUnauthorized, "unauthorized")
 )
 
 func As4xxError(err error) ServiceError {

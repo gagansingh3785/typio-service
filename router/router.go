@@ -44,7 +44,11 @@ func WithExternalRoutes(svcRegistry *registry.ServiceRegistry) RouterOptionFunc 
 		r.HandleFunc("/v1/paragraphs", handlers.ParagraphsV1Handler(svcRegistry)).Methods(http.MethodGet)
 
 		// room routes
+		// create room
 		r.HandleFunc("/v1/rooms", handlers.CreateRoomV1Handler(svcRegistry)).Methods(http.MethodPost)
+
+		// join room
+		r.HandleFunc("/v1/rooms/{roomId}/join", handlers.JoinRoomV1Handler(svcRegistry)).Methods(http.MethodPost)
 	}
 }
 
