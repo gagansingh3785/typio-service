@@ -107,8 +107,8 @@ func (_c *RoomService_CreateRoom_Call) RunAndReturn(run func(ctx context.Context
 }
 
 // JoinRoom provides a mock function for the type RoomService
-func (_mock *RoomService) JoinRoom(ctx context.Context, roomID string, username string, token string) (*domain.Player, error) {
-	ret := _mock.Called(ctx, roomID, username, token)
+func (_mock *RoomService) JoinRoom(ctx context.Context, params domain.JoinRoomParams) (*domain.Player, error) {
+	ret := _mock.Called(ctx, params)
 
 	if len(ret) == 0 {
 		panic("no return value specified for JoinRoom")
@@ -116,18 +116,18 @@ func (_mock *RoomService) JoinRoom(ctx context.Context, roomID string, username 
 
 	var r0 *domain.Player
 	var r1 error
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string) (*domain.Player, error)); ok {
-		return returnFunc(ctx, roomID, username, token)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, domain.JoinRoomParams) (*domain.Player, error)); ok {
+		return returnFunc(ctx, params)
 	}
-	if returnFunc, ok := ret.Get(0).(func(context.Context, string, string, string) *domain.Player); ok {
-		r0 = returnFunc(ctx, roomID, username, token)
+	if returnFunc, ok := ret.Get(0).(func(context.Context, domain.JoinRoomParams) *domain.Player); ok {
+		r0 = returnFunc(ctx, params)
 	} else {
 		if ret.Get(0) != nil {
 			r0 = ret.Get(0).(*domain.Player)
 		}
 	}
-	if returnFunc, ok := ret.Get(1).(func(context.Context, string, string, string) error); ok {
-		r1 = returnFunc(ctx, roomID, username, token)
+	if returnFunc, ok := ret.Get(1).(func(context.Context, domain.JoinRoomParams) error); ok {
+		r1 = returnFunc(ctx, params)
 	} else {
 		r1 = ret.Error(1)
 	}
@@ -141,36 +141,24 @@ type RoomService_JoinRoom_Call struct {
 
 // JoinRoom is a helper method to define mock.On call
 //   - ctx context.Context
-//   - roomID string
-//   - username string
-//   - token string
-func (_e *RoomService_Expecter) JoinRoom(ctx interface{}, roomID interface{}, username interface{}, token interface{}) *RoomService_JoinRoom_Call {
-	return &RoomService_JoinRoom_Call{Call: _e.mock.On("JoinRoom", ctx, roomID, username, token)}
+//   - params domain.JoinRoomParams
+func (_e *RoomService_Expecter) JoinRoom(ctx interface{}, params interface{}) *RoomService_JoinRoom_Call {
+	return &RoomService_JoinRoom_Call{Call: _e.mock.On("JoinRoom", ctx, params)}
 }
 
-func (_c *RoomService_JoinRoom_Call) Run(run func(ctx context.Context, roomID string, username string, token string)) *RoomService_JoinRoom_Call {
+func (_c *RoomService_JoinRoom_Call) Run(run func(ctx context.Context, params domain.JoinRoomParams)) *RoomService_JoinRoom_Call {
 	_c.Call.Run(func(args mock.Arguments) {
 		var arg0 context.Context
 		if args[0] != nil {
 			arg0 = args[0].(context.Context)
 		}
-		var arg1 string
+		var arg1 domain.JoinRoomParams
 		if args[1] != nil {
-			arg1 = args[1].(string)
-		}
-		var arg2 string
-		if args[2] != nil {
-			arg2 = args[2].(string)
-		}
-		var arg3 string
-		if args[3] != nil {
-			arg3 = args[3].(string)
+			arg1 = args[1].(domain.JoinRoomParams)
 		}
 		run(
 			arg0,
 			arg1,
-			arg2,
-			arg3,
 		)
 	})
 	return _c
@@ -181,7 +169,7 @@ func (_c *RoomService_JoinRoom_Call) Return(player *domain.Player, err error) *R
 	return _c
 }
 
-func (_c *RoomService_JoinRoom_Call) RunAndReturn(run func(ctx context.Context, roomID string, username string, token string) (*domain.Player, error)) *RoomService_JoinRoom_Call {
+func (_c *RoomService_JoinRoom_Call) RunAndReturn(run func(ctx context.Context, params domain.JoinRoomParams) (*domain.Player, error)) *RoomService_JoinRoom_Call {
 	_c.Call.Return(run)
 	return _c
 }

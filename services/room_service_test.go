@@ -85,7 +85,7 @@ func (s *RoomServiceSuite) TestJoinRoomNewPlayer() {
 	s.mockRepo.On("GetRoom", s.ctx, "room-1").Return(room, nil).Once()
 	s.mockRepo.On("UpdateRoom", s.ctx, mock.AnythingOfType("domain.Room")).Return(&domain.Room{}, nil).Once()
 
-	player, err := s.service.JoinRoom(s.ctx, "room-1", "bob", "")
+	player, err := s.service.JoinRoom(s.ctx, domain.JoinRoomParams{RoomID: "room-1", Username: "bob"})
 
 	assert.NoError(s.T(), err)
 	assert.NotNil(s.T(), player)
@@ -102,7 +102,7 @@ func (s *RoomServiceSuite) TestJoinRoomExistingPlayerMatchingToken() {
 	)
 	s.mockRepo.On("GetRoom", s.ctx, "room-1").Return(room, nil).Once()
 
-	player, err := s.service.JoinRoom(s.ctx, "room-1", "bob", "bob-token")
+	player, err := s.service.JoinRoom(s.ctx, domain.JoinRoomParams{RoomID: "room-1", Username: "bob", Token: "bob-token"})
 
 	assert.NoError(s.T(), err)
 	assert.NotNil(s.T(), player)
@@ -119,7 +119,7 @@ func (s *RoomServiceSuite) TestJoinRoomExistingPlayerWrongToken() {
 	)
 	s.mockRepo.On("GetRoom", s.ctx, "room-1").Return(room, nil).Once()
 
-	player, err := s.service.JoinRoom(s.ctx, "room-1", "bob", "wrong-token")
+	player, err := s.service.JoinRoom(s.ctx, domain.JoinRoomParams{RoomID: "room-1", Username: "bob", Token: "wrong-token"})
 
 	assert.Equal(s.T(), svcerrors.UnauthorizedError, err)
 	assert.Nil(s.T(), player)
@@ -130,7 +130,7 @@ func (s *RoomServiceSuite) TestJoinRoomExistingPlayerWrongToken() {
 func (s *RoomServiceSuite) TestJoinRoomNotFound() {
 	s.mockRepo.On("GetRoom", s.ctx, "missing").Return((*domain.Room)(nil), sql.ErrNoRows).Once()
 
-	player, err := s.service.JoinRoom(s.ctx, "missing", "bob", "")
+	player, err := s.service.JoinRoom(s.ctx, domain.JoinRoomParams{RoomID: "missing", Username: "bob"})
 
 	assert.Equal(s.T(), svcerrors.RoomNotFoundError, err)
 	assert.Nil(s.T(), player)
@@ -141,7 +141,7 @@ func (s *RoomServiceSuite) TestJoinRoomGetRoomError() {
 	expectedErr := errors.New("db down")
 	s.mockRepo.On("GetRoom", s.ctx, "room-1").Return((*domain.Room)(nil), expectedErr).Once()
 
-	player, err := s.service.JoinRoom(s.ctx, "room-1", "bob", "")
+	player, err := s.service.JoinRoom(s.ctx, domain.JoinRoomParams{RoomID: "room-1", Username: "bob"})
 
 	assert.Equal(s.T(), expectedErr, err)
 	assert.Nil(s.T(), player)
@@ -154,7 +154,7 @@ func (s *RoomServiceSuite) TestJoinRoomUpdateError() {
 	s.mockRepo.On("GetRoom", s.ctx, "room-1").Return(room, nil).Once()
 	s.mockRepo.On("UpdateRoom", s.ctx, mock.AnythingOfType("domain.Room")).Return((*domain.Room)(nil), expectedErr).Once()
 
-	player, err := s.service.JoinRoom(s.ctx, "room-1", "bob", "")
+	player, err := s.service.JoinRoom(s.ctx, domain.JoinRoomParams{RoomID: "room-1", Username: "bob"})
 
 	assert.Equal(s.T(), expectedErr, err)
 	assert.Nil(s.T(), player)

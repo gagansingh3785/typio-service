@@ -12,7 +12,7 @@ import (
 
 type RoomService interface {
 	CreateRoom(ctx context.Context, room domain.Room) (*domain.Room, error)
-	JoinRoom(ctx context.Context, roomID, username, token string) (*domain.Player, error)
+	JoinRoom(ctx context.Context, params domain.JoinRoomParams) (*domain.Player, error)
 }
 
 type roomService struct {
@@ -29,8 +29,8 @@ func (s *roomService) CreateRoom(ctx context.Context, room domain.Room) (*domain
 	return s.roomRepository.CreateRoom(ctx, room)
 }
 
-func (s *roomService) JoinRoom(ctx context.Context, roomID, username, token string) (*domain.Player, error) {
-	room, err := s.roomRepository.GetRoom(ctx, roomID)
+func (s *roomService) JoinRoom(ctx context.Context, params domain.JoinRoomParams) (*domain.Player, error) {
+	room, err := s.roomRepository.GetRoom(ctx, params.RoomID)
 	if err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil, svcerrors.RoomNotFoundError
@@ -38,14 +38,14 @@ func (s *roomService) JoinRoom(ctx context.Context, roomID, username, token stri
 		return nil, err
 	}
 
-	if existingPlayer := room.GetUserByUsername(username); existingPlayer != nil {
-		if existingPlayer.Token != token {
+	if existingPlayer := room.GetUserByUsername(params.Username); existingPlayer != nil {
+		if existingPlayer.Token != params.Token {
 			return nil, svcerrors.UnauthorizedError
 		}
 		return existingPlayer, nil
 	}
 
-	newPlayer := domain.NewPlayer(username, false)
+	newPlayer := domain.NewPlayer(params.Username, false)
 	if err := room.AddPlayer(*newPlayer); err != nil {
 		return nil, err
 	}

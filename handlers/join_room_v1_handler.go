@@ -16,7 +16,11 @@ func JoinRoomV1Handler(svcRegistry *registry.ServiceRegistry) http.HandlerFunc {
 			return request.NewJoinRoomV1Request(ctx, r)
 		},
 		func(ctx context.Context, req *request.JoinRoomV1Request) (*domain.Player, error) {
-			return svcRegistry.RoomService.JoinRoom(ctx, req.RoomID, req.Username, req.Token)
+			return svcRegistry.RoomService.JoinRoom(ctx, domain.JoinRoomParams{
+				RoomID:   req.RoomID,
+				Username: req.Username,
+				Token:    req.Token,
+			})
 		},
 		func(ctx context.Context, player *domain.Player) *response.JoinRoomV1Response {
 			return response.NewJoinRoomV1Response(player)

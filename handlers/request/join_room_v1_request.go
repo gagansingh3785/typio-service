@@ -12,9 +12,14 @@ import (
 )
 
 type JoinRoomV1Request struct {
+	// Path parameters
+	RoomID   string `json:"-"`
+
+	// Query parameters
+
+	// Body parameters
 	Username string `json:"username"`
 	Token    string `json:"token"`
-	RoomID   string `json:"room_id"`
 }
 
 func NewJoinRoomV1Request(ctx context.Context, r *http.Request) (*JoinRoomV1Request, error) {

@@ -15,6 +15,12 @@ type Room struct {
 	Host      string          `db:"host"`
 }
 
+type JoinRoomParams struct {
+	Username string
+	Token    string
+	RoomID   string
+}
+
 func (r *Room) GetUserByUsername(username string) *Player {
 	players := make([]Player, 0)
 	err := json.Unmarshal(r.Players, &players)
